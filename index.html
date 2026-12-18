@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FMK the Horsegirls</title>
+    <style>
+        body {
+            background-color: #be8784;
+        }
+
+        #App {
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 5vh;
+            margin-bottom: 5vh;
+            width: 80vw;
+            height: 90vh;
+            border-radius: 10px;
+            background-color: blanchedalmond;
+            display: flex;
+        }
+
+        #Hist {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            height: fit-content;
+            display: block;
+            position: relative;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        #Roll {
+            width: 250px;
+            height: 50px;
+            margin-top: 10px;
+            left: calc(50% - 125px);
+            position: absolute;
+            font-weight: bold;
+        }
+
+        .Cubicle {
+            display: inline-block;
+            background-color: #be8784;
+            width: 25vw;
+            height: 70vh;
+            margin-top: 10vh;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+        }
+
+        .Name {
+            font-weight: bold;
+            font-size: x-large;
+            font-family: Arial, Helvetica, sans-serif;
+            color: blanchedalmond;
+            text-align: center;
+        }
+
+        .Portrait {
+            height: 85%;
+            width: auto;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .Buttons {
+            margin: 0px;
+            padding: 0px;
+            display: flex;
+            align-items: flex-end;
+            height: 10%;
+            width: 25vw;
+        }
+
+        .Fuck {
+            width: 8vw;
+            height: 35px;
+            position: relative;
+            bottom: 0px;
+            margin-left: auto;
+            margin-right: auto;
+            display: inline-block;
+            color: purple;
+            font-weight: bold;
+        }
+        
+        .Marry {
+            width: 8vw;
+            height: 35px;
+            position: relative;
+            bottom: 0px;
+            margin-left: auto;
+            margin-right: auto;
+            display: inline-block;
+            color: hotpink;
+            font-weight: bold;
+        }
+
+        .Kill {
+            width: 8vw;
+            height: 35px;
+            position: relative;
+            bottom: 0px;
+            margin-left: auto;
+            margin-right: auto;
+            display: inline-block;
+            color: red;
+            font-weight: bold;
+        }
+        
+        .Used {
+            background-color: darkgray;
+        }
+
+        .Selected {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+    <div id="App">
+        <button id="Roll" onclick="rollUmas()">Roll Next</button>
+        <div class="Cubicle">
+            <div id="Name1" class="Name"></div>
+            <img id="img1" class="Portrait"/>
+            <div class="Buttons">
+                <button id="F1" class="Fuck" onclick="select(0, 'Fuck')">Fuck</button>
+                <button id="M1" class="Marry" onclick="select(0, 'Marry')">Marry</button>
+                <button id="K1" class="Kill" onclick="select(0, 'Kill')">Kill</button>
+            </div>
+        </div>
+        <div class="Cubicle">
+            <div id="Name2" class="Name"></div>
+            <img id="img2" class="Portrait"/>
+            <div class="Buttons">
+                <button id="F2" class="Fuck" onclick="select(1, 'Fuck')">Fuck</button>
+                <button id="M2" class="Marry" onclick="select(1, 'Marry')">Marry</button>
+                <button id="K2" class="Kill" onclick="select(1, 'Kill')">Kill</button>
+            </div>
+        </div>
+        <div class="Cubicle">
+            <div id="Name3" class="Name"></div>
+            <img id="img3" class="Portrait"/>
+            <div class="Buttons">
+                <button id="F3" class="Fuck" onclick="select(2, 'Fuck')">Fuck</button>
+                <button id="M3" class="Marry" onclick="select(2, 'Marry')">Marry</button>
+                <button id="K3" class="Kill" onclick="select(2, 'Kill')">Kill</button>
+            </div>
+        </div>
+    </div>
+    <div id="Hist"></div>
+    <script>
+        //elements
+        let histDisplay = document.getElementById("Hist")
+        let nameElements = [document.getElementById("Name1"), document.getElementById("Name2"), document.getElementById("Name3")]
+        let imgElements = [document.getElementById("img1"), document.getElementById("img2"), document.getElementById("img3")]
+        let buttonsF = [document.getElementById("F1"), document.getElementById("F2"), document.getElementById("F3")]
+        let buttonsM = [document.getElementById("M1"), document.getElementById("M2"), document.getElementById("M3")]
+        let buttonsK = [document.getElementById("K1"), document.getElementById("K2"), document.getElementById("K3")]
+
+        let remainingUmas = ["Admire_Vega", "Agnes_Digital", "Agnes_Tachyon", "Air_Groove", "Air_Messiah", "Air_Shakur", "Almond_Eye", "Admire_Groove", "Aston_Machan", "Bamboo_Memory", "Believe", "Biko_Pegasus", "Biwa_Hayahide", "Blast_Onepiece", "Bubble_Gum_Fellow", "Buena_Vista", "Calstone_Light_O", "Cesario", "Cheval_Grand", "Chrono_Genesis", "Copano_Rickey", "Curren_Bouquetd'or", "Curren_Chan", "Daiichi_Ruby", "Daitaku_Helios", "Daiwa_Scarlet", "Dantsu_Flame", "Daring_Heart", "Daring_Tact", "Dream_Journey", "Duramente", "Durandal", "Efforia", "Eishin_Flash", "El_Condor_Pasa", "Epiphaneia", "Espoir_City", "Fenomeno", "Fine_Motion", "Forever_Young", "Fuji_Kiseki", "Furioso", "Fusaichi_Pandora", "Gentildonna", "Genuine", "Gold_City", "Gold_Ship", "Gran_Alegria", "Grass_Wonder", "Haru_Urara", "Hishi_Akebono", "Hishi_Amazon", "Hishi_Miracle", "Hokko_Tarumae", "Ikuno_Dictus", "Inari_One", "Ines_Fujin", "Jungle_Pocket", "K.S.Miracle", "Katsuragi_Ace", "Kawakami_Princess", "King_Halo", "Kiseki", "Kitasan_Black", "Logotype", "Loves_Only_You", "Lucky_Lilac", "Manhattan_Cafe", "Marche_Lorraine", "Maruzensky", "Marvelous_Sunday", "Matikanefukukitaru", "Matikanetannhauser", "Mayano_Top_Gun", "Meisho_Doto", "Mejiro_Ardan", "Mejiro_Bright", "Mejiro_Dober", "Mejiro_McQueen", "Mejiro_Palmer", "Mejiro_Ramonu", "Mejiro_Ryan", "Mihono_Bourbon", "Mr._C.B.", "Nakayama_Festa", "Narita_Brian", "Narita_Taishin", "Narita_Top_Road", "Neo_Universe", "Nice_Nature", "Nishino_Flower", "No_Reason", "North_Flight", "Oguri_Cap", "Orfevre", "Phalaenopsis", "Red_Desire", "Rhein_Kraft", "Rice_Shower", "Rose_Kingdom", "Royce_and_Royce", "Rulership", "Sakura_Bakushin_O", "Sakura_Chitose_O", "Sakura_Chiyono_O", "Sakura_Laurel", "Samson_Big", "Satono_Crown", "Satono_Diamond", "Seeking_the_Pearl", "Seiun_Sky", "Shinko_Windy", "Silence_Suzuka", "Sirius_Symboli", "Smart_Falcon", "Sounds_of_Earth", "Special_Week", "Stay_Gold", "Still_in_Love", "Super_Creek", "Sweep_Tosho", "Symboli_Kris_S", "Symboli_Rudolf", "T.M._Opera_O", "Taiki_Shuttle", "Tamamo_Cross", "Tanino_Gimlet", "Tap_Dance_City", "Titleholder", "Tokai_Teio", "Tosen_Jordan", "Transcend", "Tsurumaru_Tsuyoshi", "Twin_Turbo", "Verxina", "Victoire_Pisa", "Vivlos", "Vodka", "Win_Marilyn", "Win_Variation", "Winning_Ticket", "Wonder_Acute", "Yaeno_Muteki", "Yamanin_Zephyr", "Yukino_Bijin", "Zenno_Rob_Roy"]
+        let activeUmas = ["","",""] //name of horse (see above)
+        
+        let choices = ["", "", ""] //F, M, K
+        
+        let history = [] //all FMKs and names associated
+        let round = 0
+
+        function rollUmas() {
+            //save choices
+            if (choices[0] != "" && choices[1] != "" && choices[2] != "") {
+                for (i=0; i<3; i++) {
+                    //record to history
+                    history.push({uma:activeUmas[i], c:choices[i]})
+                    choices[i] = ""
+
+                    //reset buttons
+                    buttonsF[i].classList.remove("Selected")
+                    buttonsF[i].classList.remove("Used")
+                    buttonsM[i].classList.remove("Selected")
+                    buttonsM[i].classList.remove("Used")
+                    buttonsK[i].classList.remove("Selected")
+                    buttonsK[i].classList.remove("Used")
+                }
+
+                //display history on page
+                histDisplay.innerText += `Round ${round}:\n`
+                for (i=3;i>0;i--) histDisplay.innerText += `${history[round*3-i].uma.split('_').join(' ')}: ${history[round*3-i].c}\n`
+            }
+            else {
+                //if umas are being displayed (but not every choice is made) dont do anything
+                if (activeUmas[0] != "") return
+            }
+
+            //increment round
+            round++
+
+            //choose random umas
+            if (remainingUmas.length >= 3) {
+                for(i=0; i<3; i++) {
+                    let n = Math.floor(Math.random() * remainingUmas.length)
+                    activeUmas[i] = remainingUmas.splice(n, 1)[0]
+                    nameElements[i].innerText = activeUmas[i].split('_').join(' ')
+                }
+            }
+            else {
+                console.log("game complete")
+            }
+
+            //display portraits
+            for (i=0; i<3; i++) {
+                imgElements[i].src = `https://umamusu.wiki/w/thumb.php?f=${activeUmas[i]}_(Main).png&width=800`
+            }
+        }
+
+        function select(n, c) {
+            //determine button set
+            let buttons
+
+            switch (c) {
+                case "Fuck": buttons = buttonsF; break;
+                case "Marry": buttons = buttonsM; break;
+                case "Kill": buttons = buttonsK; break;
+                default: return;
+            }
+            //determine if THIS button is on or off
+            if (buttons[n].classList.contains("Selected")) {
+                //if on, toggle off
+                buttons[n].classList.remove("Selected")
+                choices[n] = "" //reset choice
+                for (i=0; i<3; i++) {
+                    buttons[i].classList.remove("Used")
+                }
+            }
+            else {
+                //if off, check if other buttons (same set OR other sets on same choice) are on
+                if (buttons[n].classList.contains("Used") || buttonsF[n].classList.contains("Selected") || buttonsM[n].classList.contains("Selected") || buttonsK[n].classList.contains("Selected")) {
+                    return
+                }
+                else {
+                    //set selected and used
+                    buttons[n].classList.add("Selected")
+                    choices[n] = c //set choice too
+                    for (i=0; i<3; i++) {
+                        buttons[i].classList.add("Used")
+                    }
+                }
+            }
+        }
+
+        //roll once
+        rollUmas();
+    </script>
+</body>
+</html>
