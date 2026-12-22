@@ -9,6 +9,24 @@
             background-color: #be8784;
         }
 
+        #ToggleInfo {
+            z-index: 3;
+            font-size: x-large;
+        }
+
+        #Info {
+            background-color: #3b3b3bbb;
+            position: absolute;
+            top: 5vh;
+            width: 95vw;
+            height: 90vh;
+            z-index: 2;
+            color: white;
+            font-size: x-large;
+            font-family: Arial, Helvetica, sans-serif;
+            text-align: center;
+        }
+        
         #App {
             margin-left: auto;
             margin-right: auto;
@@ -39,6 +57,10 @@
             left: calc(50% - 125px);
             position: absolute;
             font-weight: bold;
+        }
+
+        .Hidden {
+            visibility: hidden;
         }
 
         .Cubicle {
@@ -123,6 +145,21 @@
     </style>
 </head>
 <body>
+    <button id="ToggleInfo" onclick="document.getElementById('Info').classList.toggle('Hidden')">ℹ️</button>
+    <div id="Info">
+        <br>
+        Welcome to the Info Panel!<br>
+        A quick rundown of how this website works:<br>
+        It's the classic game "Fuck, Marry, Kill" (also known sometimes as "Kiss, Marry, Kill")<br>
+        Use the buttons below the three images to select a choice for each umamusume<br>
+        You can deselect a choice by clicking the (green) button again.<br>
+        You cannot select the same option for two umamusume in the same round.<br>
+        Once all three options are selected, clicking "Roll Next" saves your choices and starts the next round.<br>
+        Your history is displayed continuously throughout the game, just scroll down.<br>
+        <br>
+        GLHF!<br>
+        (Click the info button in the top left to close this.)
+    </div>
     <div id="App">
         <button id="Roll" onclick="rollUmas()">Roll Next</button>
         <div class="Cubicle">
@@ -163,17 +200,18 @@
         let buttonsM = [document.getElementById("M1"), document.getElementById("M2"), document.getElementById("M3")]
         let buttonsK = [document.getElementById("K1"), document.getElementById("K2"), document.getElementById("K3")]
 
-        let remainingUmas = ["Admire_Vega", "Agnes_Digital", "Agnes_Tachyon", "Air_Groove", "Air_Messiah", "Air_Shakur", "Almond_Eye", "Admire_Groove", "Aston_Machan", "Bamboo_Memory", "Believe", "Biko_Pegasus", "Biwa_Hayahide", "Blast_Onepiece", "Bubble_Gum_Fellow", "Buena_Vista", "Calstone_Light_O", "Cesario", "Cheval_Grand", "Chrono_Genesis", "Copano_Rickey", "Curren_Bouquetd'or", "Curren_Chan", "Daiichi_Ruby", "Daitaku_Helios", "Daiwa_Scarlet", "Dantsu_Flame", "Daring_Heart", "Daring_Tact", "Dream_Journey", "Duramente", "Durandal", "Efforia", "Eishin_Flash", "El_Condor_Pasa", "Epiphaneia", "Espoir_City", "Fenomeno", "Fine_Motion", "Forever_Young", "Fuji_Kiseki", "Furioso", "Fusaichi_Pandora", "Gentildonna", "Genuine", "Gold_City", "Gold_Ship", "Gran_Alegria", "Grass_Wonder", "Haru_Urara", "Hishi_Akebono", "Hishi_Amazon", "Hishi_Miracle", "Hokko_Tarumae", "Ikuno_Dictus", "Inari_One", "Ines_Fujin", "Jungle_Pocket", "K.S.Miracle", "Katsuragi_Ace", "Kawakami_Princess", "King_Halo", "Kiseki", "Kitasan_Black", "Logotype", "Loves_Only_You", "Lucky_Lilac", "Manhattan_Cafe", "Marche_Lorraine", "Maruzensky", "Marvelous_Sunday", "Matikanefukukitaru", "Matikanetannhauser", "Mayano_Top_Gun", "Meisho_Doto", "Mejiro_Ardan", "Mejiro_Bright", "Mejiro_Dober", "Mejiro_McQueen", "Mejiro_Palmer", "Mejiro_Ramonu", "Mejiro_Ryan", "Mihono_Bourbon", "Mr._C.B.", "Nakayama_Festa", "Narita_Brian", "Narita_Taishin", "Narita_Top_Road", "Neo_Universe", "Nice_Nature", "Nishino_Flower", "No_Reason", "North_Flight", "Oguri_Cap", "Orfevre", "Phalaenopsis", "Red_Desire", "Rhein_Kraft", "Rice_Shower", "Rose_Kingdom", "Royce_and_Royce", "Rulership", "Sakura_Bakushin_O", "Sakura_Chitose_O", "Sakura_Chiyono_O", "Sakura_Laurel", "Samson_Big", "Satono_Crown", "Satono_Diamond", "Seeking_the_Pearl", "Seiun_Sky", "Shinko_Windy", "Silence_Suzuka", "Sirius_Symboli", "Smart_Falcon", "Sounds_of_Earth", "Special_Week", "Stay_Gold", "Still_in_Love", "Super_Creek", "Sweep_Tosho", "Symboli_Kris_S", "Symboli_Rudolf", "T.M._Opera_O", "Taiki_Shuttle", "Tamamo_Cross", "Tanino_Gimlet", "Tap_Dance_City", "Titleholder", "Tokai_Teio", "Tosen_Jordan", "Transcend", "Tsurumaru_Tsuyoshi", "Twin_Turbo", "Verxina", "Victoire_Pisa", "Vivlos", "Vodka", "Win_Marilyn", "Win_Variation", "Winning_Ticket", "Wonder_Acute", "Yaeno_Muteki", "Yamanin_Zephyr", "Yukino_Bijin", "Zenno_Rob_Roy"]
+        let remainingUmas = ["Admire_Vega", "Agnes_Digital", "Agnes_Tachyon", "Air_Groove", "Air_Messiah", "Air_Shakur", "Almond_Eye", "Admire_Groove", "Aston_Machan", "Bamboo_Memory", "Believe", "Biko_Pegasus", "Biwa_Hayahide", "Blast_Onepiece", "Bubble_Gum_Fellow", "Buena_Vista", "Calstone_Light_O", "Cesario", "Cheval_Grand", "Chrono_Genesis", "Copano_Rickey", "Curren_Bouquetd'or", "Curren_Chan", "Daiichi_Ruby", "Daitaku_Helios", "Daiwa_Scarlet", "Dantsu_Flame", "Daring_Heart", "Daring_Tact", "Dream_Journey", "Duramente", "Durandal", "Efforia", "Eishin_Flash", "El_Condor_Pasa", "Epiphaneia", "Espoir_City", "Fenomeno", "Fine_Motion", "Forever_Young", "Fuji_Kiseki", "Furioso", "Fusaichi_Pandora", "Gentildonna", "Genuine", "Gold_City", "Gold_Ship", "Gran_Alegria", "Grass_Wonder", "Haru_Urara", "Hishi_Akebono", "Hishi_Amazon", "Hishi_Miracle", "Hokko_Tarumae", "Ikuno_Dictus", "Inari_One", "Ines_Fujin", "Jungle_Pocket", "K.S.Miracle", "Katsuragi_Ace", "Kawakami_Princess", "King_Halo", "Kiseki", "Kitasan_Black", "Light_Hello", "Logotype", "Loves_Only_You", "Lucky_Lilac", "Manhattan_Cafe", "Marche_Lorraine", "Maruzensky", "Marvelous_Sunday", "Matikanefukukitaru", "Matikanetannhauser", "Mayano_Top_Gun", "Meisho_Doto", "Mejiro_Ardan", "Mejiro_Bright", "Mejiro_Dober", "Mejiro_McQueen", "Mejiro_Palmer", "Mejiro_Ramonu", "Mejiro_Ryan", "Mihono_Bourbon", "Mr._C.B.", "Nakayama_Festa", "Narita_Brian", "Narita_Taishin", "Narita_Top_Road", "Neo_Universe", "Nice_Nature", "Nishino_Flower", "No_Reason", "North_Flight", "Oguri_Cap", "Orfevre", "Phalaenopsis", "Red_Desire", "Rhein_Kraft", "Rice_Shower", "Rose_Kingdom", "Royce_and_Royce", "Rulership", "Sakura_Bakushin_O", "Sakura_Chitose_O", "Sakura_Chiyono_O", "Sakura_Laurel", "Samson_Big", "Satono_Crown", "Satono_Diamond", "Seeking_the_Pearl", "Seiun_Sky", "Shinko_Windy", "Silence_Suzuka", "Sirius_Symboli", "Smart_Falcon", "Sounds_of_Earth", "Special_Week", "Stay_Gold", "Still_in_Love", "Super_Creek", "Sweep_Tosho", "Symboli_Kris_S", "Symboli_Rudolf", "T.M._Opera_O", "Taiki_Shuttle", "Tamamo_Cross", "Tanino_Gimlet", "Tap_Dance_City", "Titleholder", "Tokai_Teio", "Tosen_Jordan", "Transcend", "Tsurumaru_Tsuyoshi", "Twin_Turbo", "Verxina", "Victoire_Pisa", "Vivlos", "Vodka", "Win_Marilyn", "Win_Variation", "Winning_Ticket", "Wonder_Acute", "Yaeno_Muteki", "Yamanin_Zephyr", "Yukino_Bijin", "Zenno_Rob_Roy"]
         let activeUmas = ["","",""] //name of horse (see above)
         
         let choices = ["", "", ""] //F, M, K
         
         let history = [] //all FMKs and names associated
         let round = 0
+        let completion = false
 
         function rollUmas() {
             //save choices
-            if (choices[0] != "" && choices[1] != "" && choices[2] != "") {
+            if (!completion && choices[0] != "" && choices[1] != "" && choices[2] != "") {
                 for (i=0; i<3; i++) {
                     //record to history
                     history.push({uma:activeUmas[i], c:choices[i]})
@@ -207,9 +245,9 @@
                     activeUmas[i] = remainingUmas.splice(n, 1)[0]
                     nameElements[i].innerText = activeUmas[i].split('_').join(' ')
                 }
-            }
-            else {
-                console.log("game complete")
+            } else {
+                document.getElementById("Roll").innerText = "Game Complete"
+                completion = true
             }
 
             //display portraits
